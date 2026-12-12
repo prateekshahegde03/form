@@ -11,7 +11,9 @@ const ExcelJS = require("exceljs");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running on port ${PORT}`);
+});
 // Require credentials before starting the server
 if (
     !process.env.ADMIN_USERNAME ||
