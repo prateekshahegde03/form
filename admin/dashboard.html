@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Lords Sahyadri Resort</title>
+    <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div>
+            <h1>Lords Sahyadri Resort</h1>
+            <p>Booking Management Dashboard</p>
+        </div>
+
+        <button id="logoutButton" class="logout-button">
+            Logout
+        </button>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="welcome">
+            <div>
+                <h2>Booking Enquiries</h2>
+                <p>Manage and track your New Year's Eve enquiries.</p>
+            </div>
+
+            <a class="export-button" href="/api/admin/bookings/export.xlsx">
+                Download Excel
+            </a>
+        </section>
+
+        <!-- Dashboard Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>Total Enquiries</span>
+                <strong id="totalCount">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>New</span>
+                <strong id="newCount">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Confirmed</span>
+                <strong id="confirmedCount">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Cancelled</span>
+                <strong id="cancelledCount">0</strong>
+            </div>
+
+        </section>
+
+        <!-- Booking Management -->
+        <section class="booking-section">
+
+            <div class="table-heading">
+                <h2>All Bookings</h2>
+
+                <button id="refreshButton" class="refresh-button">
+                    Refresh
+                </button>
+            </div>
+
+            <!-- Booking Search -->
+            <div class="search-container">
+                <input
+                    type="search"
+                    id="bookingSearch"
+                    placeholder="Search by Reference Number, Guest Name or WhatsApp Number..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <p id="tableMessage" role="status">
+                Loading enquiries...
+            </p>
+
+            <!-- Booking Table -->
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Guest</th>
+                            <th>WhatsApp</th>
+                            <th>Package</th>
+                            <th>Stay Dates</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Ticket Number</th>
+                            <th>Payment Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookingTable"></tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="/admin/admin.js"></script>
+
+</body>
+</html>
